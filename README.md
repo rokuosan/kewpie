@@ -41,3 +41,7 @@ HTTP/HTTPS のページで自動実行するため、各サイトへのアクセ
 ## テスト
 
 リポジトリのルートで `node --test` を実行します。Node.js の標準機能で Chrome のストレージと履歴操作を模擬しています。
+
+## ライセンス
+
+[MIT License](LICENSE)
