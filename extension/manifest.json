@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "kewpie",
+  "version": "0.1.0",
+  "description": "ページを開いたとき、名前が正規表現に一致するクエリパラメータをURLから削除します。",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "kewpie の削除ルール"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["rules.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
