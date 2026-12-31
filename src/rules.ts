@@ -15,7 +15,7 @@ export function compileRules(source: string) {
       patterns.push(new RegExp(line, "u"));
     } catch (error) {
       if (!(error instanceof SyntaxError)) throw error;
-      throw new SyntaxError(`${index + 1} 行目: ${error.message}`);
+      throw new SyntaxError(`Line ${index + 1}: ${error.message}`);
     }
   }
   return patterns;

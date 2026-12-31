@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>kewpie の削除ルール</title>
+    <title>kewpie rules</title>
     <link rel="stylesheet" href="popup.css">
     <script defer src="popup.js"></script>
   </head>
   <body>
     <h1>kewpie</h1>
     <form>
-      <label for="rules">削除するパラメータ名</label>
-      <p id="hint">正規表現を1行に1つ、<code>/</code> で囲まずに入力します。空欄で削除を停止します。</p>
+      <label for="rules">Parameter names to remove</label>
+      <p id="hint">Enter one regular expression per line without enclosing it in <code>/</code>. Leave blank to disable removal.</p>
       <textarea id="rules" rows="5" spellcheck="false" autocapitalize="off" aria-describedby="hint" disabled></textarea>
       <div>
-        <button id="reset" type="button" disabled>初期値に戻す</button>
-        <button type="submit" disabled>保存</button>
+        <button id="reset" type="button" disabled>Restore defaults</button>
+        <button type="submit" disabled>Save</button>
       </div>
       <p role="status"></p>
     </form>

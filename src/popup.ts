@@ -27,7 +27,7 @@ loadRules()
     setDisabled(false);
   })
   .catch((error: unknown) => {
-    status.textContent = `設定を読み込めませんでした: ${String(error)}`;
+    status.textContent = `Could not load rules: ${String(error)}`;
   });
 
 const clearFeedback = () => {
@@ -56,9 +56,9 @@ form.addEventListener("submit", async (event) => {
   setDisabled(true);
   try {
     await chrome.storage.local.set({ rules: input.value });
-    status.textContent = "保存しました。次に開くページから適用します。";
+    status.textContent = "Saved. Rules apply on the next page load.";
   } catch (error) {
-    status.textContent = `保存できませんでした: ${String(error)}`;
+    status.textContent = `Could not save rules: ${String(error)}`;
   } finally {
     setDisabled(false);
   }

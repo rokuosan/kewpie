@@ -2,11 +2,11 @@
   "manifest_version": 3,
   "name": "kewpie",
   "version": "0.1.0",
-  "description": "ページを開いたとき、名前が正規表現に一致するクエリパラメータをURLから削除します。",
+  "description": "Remove query parameters whose names match your regular expressions when a page loads.",
   "permissions": ["storage"],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "kewpie の削除ルール"
+    "default_title": "kewpie rules"
   },
   "content_scripts": [
     {
