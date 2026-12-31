@@ -1,0 +1,21 @@
+{
+  "name": "kewpie",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "build": "bun build src/content.ts src/popup.ts --target=browser --format=iife --outdir=extension",
+    "typecheck": "tsrs && tsrs -p test",
+    "test": "bun run build && node --test test/content.test.ts",
+    "fmt": "vp fmt src test",
+    "check": "vp fmt --check src test && vp lint src test && bun run typecheck && bun run test"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "@types/node": "26.6.12",
+    "tsrs": "7.1.0",
+    "valibot": "1.6.0",
+    "vite-plus": "1.12.0"
+  }
+}

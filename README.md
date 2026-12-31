@@ -11,10 +11,16 @@ https://example.com/search?q=coffee&utm_source=newsletter&utm_medium=email#resul
 
 ## Chrome に読み込む
 
-1. このリポジトリを手元に保存します。ビルドや依存パッケージのインストールは不要です。
-2. `chrome://extensions/` で「デベロッパー モード」を有効にします。
-3. 「パッケージ化されていない拡張機能を読み込む」で **`extension/`** を選択します。
-4. 新しいタブで `https://example.com/?utm_source=test&id=42` を開き、`?id=42` だけが残ることを確認します。
+このリポジトリを手元に保存し、ルートで次のコマンドを実行します。Bun と Node.js のバージョンは `mise.toml` に記載しています。
+
+```sh
+bun install --frozen-lockfile
+bun run build
+```
+
+1. `chrome://extensions/` で「デベロッパー モード」を有効にします。
+2. 「パッケージ化されていない拡張機能を読み込む」で **`extension/`** を選択します。
+3. 新しいタブで `https://example.com/?utm_source=test&id=42` を開き、`?id=42` だけが残ることを確認します。
 
 ## 削除ルール
 
@@ -38,9 +44,14 @@ HTTP/HTTPS のページで自動実行するため、各サイトへのアクセ
 
 サイトが必要とするパラメータを削除すると、ページの動作やリンクの共有に影響することがあります。その場合はルールを修正し、元の URL を開き直してください。
 
-## テスト
+## 開発
 
-リポジトリのルートで `node --test` を実行します。Node.js の標準機能で Chrome のストレージと履歴操作を模擬しています。
+`src/` の TypeScript を変更したら、`bun run build` で `extension/` の JavaScript を再生成します。`chrome://extensions/` で kewpie を再読み込みしてから、対象ページを開き直してください。
+
+- `bun run typecheck`：tsrs で拡張機能とテストを別々に型検査します。
+- `bun run test`：ビルドしたコンテンツスクリプトを Node.js のテストランナーで検証します。
+- `bun run fmt`：Vite+ の Oxfmt でコードを整形します。
+- `bun run check`：整形チェック、Oxlint、型検査、ビルド、テストを順に実行します。
 
 ## ライセンス
 
