@@ -1,9 +1,10 @@
 {
-  "extends": "../tsconfig.json",
+  "extends": "./base.json",
   "compilerOptions": {
+    "rootDir": "../test",
     "module": "NodeNext",
     "lib": ["ES2023"],
     "types": ["node"]
   },
-  "include": ["*.ts"]
+  "include": ["../test"]
 }

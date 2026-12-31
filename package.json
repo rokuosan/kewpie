@@ -6,10 +6,10 @@
   "packageManager": "bun@1.5.0",
   "scripts": {
     "build": "bun build src/content.ts src/popup.ts --target=browser --format=iife --outdir=extension",
-    "typecheck": "tsrs && tsrs -p test",
+    "typecheck": "tsrs -b",
     "test": "bun run build && node --test test/content.test.ts",
-    "fmt": "vp fmt src test",
-    "check": "vp fmt --check src test && vp lint src test && bun run typecheck && bun run test"
+    "fmt": "vp fmt src test tsconfig tsconfig.json",
+    "check": "vp fmt --check src test tsconfig tsconfig.json && vp lint src test && bun run typecheck && bun run test"
   },
   "devDependencies": {
     "@types/chrome": "0.3.10",
