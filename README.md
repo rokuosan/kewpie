@@ -1,30 +1,32 @@
 # kewpie
 
-kewpie は、ページを開いたときにアドレスバーの URL から不要なクエリパラメータを削除する Chrome 拡張です。名前は Query Parameter の頭文字「QP」に由来します。
+kewpie is a Chrome extension that removes unwanted query parameters from the address bar when a page loads. The name comes from the initials of **Q**uery **P**arameter, pronounced “kewpie.”
 
-初期設定では `utm_` で始まるパラメータを削除します。
+By default, kewpie removes every parameter whose name starts with `utm_`:
 
 ```text
 https://example.com/search?q=coffee&utm_source=newsletter&utm_medium=email#results
 → https://example.com/search?q=coffee#results
 ```
 
-## Chrome に読み込む
+**The initial request still includes the original query parameters.** kewpie cleans up links for copying and sharing. It does not block tracking requests.
 
-このリポジトリを手元に保存し、ルートで次のコマンドを実行します。Bun と Node.js のバージョンは `mise.toml` に記載しています。
+## Install locally
+
+Clone the repository and use the Bun and Node.js versions listed in [`mise.toml`](mise.toml). From the repository root, run:
 
 ```sh
 bun install --frozen-lockfile
 bun run build
 ```
 
-1. `chrome://extensions/` で「デベロッパー モード」を有効にします。
-2. 「パッケージ化されていない拡張機能を読み込む」で **`extension/`** を選択します。
-3. 新しいタブで `https://example.com/?utm_source=test&id=42` を開き、`?id=42` だけが残ることを確認します。
+1. Open `chrome://extensions/` and turn on **Developer mode**.
+2. Click **Load unpacked** and select the **`extension/`** directory.
+3. Open `https://example.com/?utm_source=test&id=42` in a new tab. Only `?id=42` should remain in the address bar.
 
-## 削除ルール
+## Configure rules
 
-拡張機能メニューから kewpie を開き、正規表現を1行に1つ入力して「保存」を押します。変更は次に開くページから適用されます。
+Open kewpie from Chrome’s extensions menu, enter one regular expression per line, and click **Save**. Changes apply on the next page load.
 
 ```regex
 ^utm_
@@ -32,27 +34,31 @@ bun run build
 ^gclid$
 ```
 
-- デコードしたパラメータ名がどれかの式にマッチすると、値にかかわらず同名のパラメータをすべて削除します。フラグメント（`#` 以降）は対象外です。
-- JavaScript の正規表現（`u` フラグ、大文字・小文字を区別）を使います。`/` で囲まず、完全一致には `^` と `$` を付けます。
-- 空行は無視します。すべて消して保存すると削除を停止します。「初期値に戻す」を押した後も保存が必要です。
+- Rules match decoded parameter names, not values. If a name matches any rule, kewpie removes every occurrence and leaves the fragment (`#...`) intact.
+- Patterns are case-sensitive JavaScript regular expressions with the `u` flag. Omit the surrounding slashes. Use `^` and `$` for an exact match.
+- Blank lines are ignored. Clear all rules and save to disable removal. To restore the original rule, click **Restore defaults**, then **Save**.
 
-## 動作範囲とプライバシー
+Removing a parameter that a site needs can break a page or a shared link. If that happens, adjust your rules and reopen the original URL.
 
-HTTP/HTTPS のページで自動実行するため、各サイトへのアクセスが必要です。ルールは `chrome.storage.local` に保存し、拡張から外部にデータを送信しません。
+## Permissions and privacy
 
-最初のリクエストには元の URL が送信されます。その後、`history.replaceState` で再読み込みや履歴の追加をせずに URL を変更します。トラッキング通信を防ぐ機能ではありません。ページ内での URL 変更は監視しません。
+kewpie needs access to HTTP and HTTPS pages to run automatically. It stores rules in `chrome.storage.local` and sends no data to external services.
 
-サイトが必要とするパラメータを削除すると、ページの動作やリンクの共有に影響することがあります。その場合はルールを修正し、元の URL を開き直してください。
+It uses `history.replaceState` to update the address bar without reloading the page or adding a history entry. It does not monitor later URL changes within the same page.
 
-## 開発
+## Development
 
-`src/` の TypeScript を変更したら、`bun run build` で `extension/` の JavaScript を再生成します。`chrome://extensions/` で kewpie を再読み込みしてから、対象ページを開き直してください。
+After editing TypeScript in `src/`, run `bun run build` to regenerate the JavaScript in `extension/`. Reload kewpie at `chrome://extensions/`, then refresh the page you’re testing.
 
-- `bun run typecheck`：tsrs で拡張機能とテストを別々に型検査します。
-- `bun run test`：ビルドしたコンテンツスクリプトを Node.js のテストランナーで検証します。
-- `bun run fmt`：Vite+ の Oxfmt でコードを整形します。
-- `bun run check`：整形チェック、Oxlint、型検査、ビルド、テストを順に実行します。
+| Command | Purpose |
+| --- | --- |
+| `bun run typecheck` | Check the extension and tests separately with tsrs. |
+| `bun run test` | Build and test the bundled content script with Node.js. |
+| `bun run fmt` | Format the source and tests with Oxfmt. |
+| `bun run check` | Run the same checks as CI: formatting, linting, type checking, build, and tests. |
 
-## ライセンス
+Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages.
 
-[MIT License](LICENSE)
+## License
+
+[MIT](LICENSE)
